@@ -1,8 +1,10 @@
 {
-  "name": "eko-reel",
+  "name": "remotionv",
+  "productName": "RemotionV",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A Canva-style video and reel editor",
+  "author": "RemotionV",
+  "main": "dist-electron/main.js",
   "scripts": {
     "dev:remotion": "npx remotion studio src/index.ts",
     "render": "npx remotion render src/index.ts EkoLaunchReel out/eko-reel.mp4 --codec=h264 --crf=18",

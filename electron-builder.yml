@@ -1,0 +1,22 @@
+appId: com.remotionv.app
+productName: RemotionV
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - public/**/*
+  - package.json
+win:
+  target: nsis
+  icon: public/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopIcon: true
+  createStartMenuShortcut: true
+  shortcutName: RemotionV
+fileAssociations:
+  - ext: remotionv
+    name: RemotionV Project
+    role: Editor
