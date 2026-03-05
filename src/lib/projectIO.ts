@@ -1,5 +1,6 @@
 import type { ProjectData } from "../types";
 import { useProjectStore } from "../store/projectStore";
+import { toast } from "../components/Toast";
 
 const PROJECT_FILTERS = [
   { name: "RemotionV Project", extensions: ["remotionv"] },
@@ -27,17 +28,24 @@ export async function saveProject(saveAs: boolean = false): Promise<boolean> {
 
   try {
     await window.electronAPI?.writeFile?.(currentFilePath!, jsonStr);
+    toast.success("Project saved");
     return true;
-  } catch {
+  } catch (err) {
     // Fallback: download as blob in browser context
-    const blob = new Blob([jsonStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${projectData.name}.remotionv`;
-    a.click();
-    URL.revokeObjectURL(url);
-    return true;
+    try {
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${projectData.name}.remotionv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast.success("Project saved");
+      return true;
+    } catch {
+      toast.error("Failed to save project");
+      return false;
+    }
   }
 }
 
@@ -57,8 +65,10 @@ export async function loadProject(): Promise<boolean> {
 
     useProjectStore.getState().loadProject(data);
     currentFilePath = filePath;
+    toast.success("Project loaded");
     return true;
-  } catch {
+  } catch (err) {
+    toast.error("Failed to load project");
     return false;
   }
 }

@@ -5,6 +5,8 @@ import { Sidebar } from "./components/Sidebar/Sidebar";
 import { EditorCanvas } from "./components/Canvas/EditorCanvas";
 import { PropertiesPanel } from "./components/Properties/PropertiesPanel";
 import { SceneStrip } from "./components/Canvas/SceneStrip";
+import { ToastContainer } from "./components/Toast";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { useEditorStore } from "./store/editorStore";
 import { useProjectStore } from "./store/projectStore";
 import { saveProject, loadProject, startAutoSave, stopAutoSave } from "./lib/projectIO";
@@ -57,17 +59,22 @@ export const App: React.FC = () => {
   }, [undo, redo]);
 
   return (
-    <div
-      className="app-layout"
-      style={{
-        gridTemplateColumns: `${sidebarWidth}px 1fr ${propertiesWidth}px`,
-      }}
-    >
-      <TopBar />
-      <Sidebar />
-      <EditorCanvas />
-      <PropertiesPanel />
-      <SceneStrip />
-    </div>
+    <ErrorBoundary fallbackMessage="RemotionV encountered an error">
+      <div
+        className="app-layout"
+        style={{
+          gridTemplateColumns: `${sidebarWidth}px 1fr ${propertiesWidth}px`,
+        }}
+      >
+        <TopBar />
+        <Sidebar />
+        <ErrorBoundary fallbackMessage="Canvas error -- try refreshing">
+          <EditorCanvas />
+        </ErrorBoundary>
+        <PropertiesPanel />
+        <SceneStrip />
+      </div>
+      <ToastContainer />
+    </ErrorBoundary>
   );
 };

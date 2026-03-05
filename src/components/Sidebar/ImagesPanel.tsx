@@ -2,6 +2,7 @@ import React, { useState, useRef, useCallback } from "react";
 import { Upload, ImageIcon } from "lucide-react";
 import { fabricCanvas } from "../../lib/canvasContext";
 import { addImageToCanvas } from "../../lib/fabricBridge";
+import { toast } from "../Toast";
 
 const PANEL_WIDTH = 208;
 
@@ -21,9 +22,17 @@ export const ImagesPanel: React.FC = () => {
 
   const handleImageAdd = useCallback(
     async (dataUrl: string) => {
-      if (!fabricCanvas) return;
-      await addImageToCanvas(fabricCanvas, dataUrl);
-      setProjectImages((prev) => [...prev, dataUrl]);
+      if (!fabricCanvas) {
+        toast.error("Canvas not ready");
+        return;
+      }
+      try {
+        await addImageToCanvas(fabricCanvas, dataUrl);
+        setProjectImages((prev) => [...prev, dataUrl]);
+        toast.success("Image added");
+      } catch (err) {
+        toast.error("Failed to add image: " + (err instanceof Error ? err.message : String(err)));
+      }
     },
     []
   );

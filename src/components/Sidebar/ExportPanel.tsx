@@ -4,6 +4,7 @@ import { EXPORT_PRESETS } from "../../lib/exportPresets";
 import { useEditorStore } from "../../store/editorStore";
 import { useProjectStore } from "../../store/projectStore";
 import { ExportFormat } from "../../types";
+import { toast } from "../Toast";
 
 const PANEL_WIDTH = 208;
 
@@ -97,6 +98,7 @@ export const ExportPanel: React.FC = () => {
         if (progress >= 100) {
           setExporting(false);
           setExportDone(true);
+          toast.success("Export complete!");
         }
       });
     }
@@ -118,10 +120,12 @@ export const ExportPanel: React.FC = () => {
           setExporting(false);
           setExportDone(true);
           setExportProgress(100);
+          toast.success("Export complete!");
         }
-      } catch {
+      } catch (err) {
         setExporting(false);
         setExportProgress(0);
+        toast.error("Export failed: " + (err instanceof Error ? err.message : String(err)));
       }
     } else {
       // No electron -- simulate export
@@ -133,6 +137,7 @@ export const ExportPanel: React.FC = () => {
           clearInterval(interval);
           setExporting(false);
           setExportDone(true);
+          toast.success("Export complete!");
         }
       }, 200);
     }
