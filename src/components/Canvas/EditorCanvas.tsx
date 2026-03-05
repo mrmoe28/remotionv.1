@@ -67,10 +67,37 @@ export const EditorCanvas: React.FC = () => {
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const prevSceneIdRef = useRef<string>(activeSceneId);
+  const updateScene = useProjectStore((s) => s.updateScene);
+
   // Sync when active scene changes
   useEffect(() => {
     const canvas = fabricRef.current;
     if (!canvas) return;
+
+    const prevId = prevSceneIdRef.current;
+    if (prevId && prevId !== activeSceneId) {
+      // Capture thumbnail of the scene we're leaving
+      try {
+        const thumbnail = canvas.toDataURL({
+          format: "png",
+          quality: 0.3,
+          multiplier: 0.1,
+        } as any);
+        if (thumbnail) {
+          updateScene(prevId, { thumbnail });
+        }
+      } catch {
+        // ignore thumbnail errors
+      }
+
+      // Save current canvas state to store before switching
+      syncCanvasToStore(canvas, prevId);
+    }
+
+    prevSceneIdRef.current = activeSceneId;
+
+    // Load the new scene
     const scene = getActiveScene();
     canvas.backgroundColor = scene.background;
     syncStoreToCanvas(canvas, scene);

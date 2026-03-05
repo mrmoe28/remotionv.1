@@ -10,12 +10,11 @@ import { useProjectStore } from "./store/projectStore";
 
 export const App: React.FC = () => {
   const activeTool = useEditorStore((s) => s.activeTool);
-  const selectedElementId = useEditorStore((s) => s.selectedElementId);
   const undo = useProjectStore((s) => s.undo);
   const redo = useProjectStore((s) => s.redo);
 
   const sidebarWidth = activeTool ? 280 : 72;
-  const propertiesWidth = selectedElementId ? 260 : 0;
+  const propertiesWidth = 260;
 
   // Keyboard shortcuts
   useEffect(() => {
