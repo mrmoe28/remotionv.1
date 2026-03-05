@@ -5,6 +5,8 @@ import { SidebarTool } from "../../types";
 import { TextPanel } from "./TextPanel";
 import { ShapesPanel } from "./ShapesPanel";
 import { ImagesPanel } from "./ImagesPanel";
+import { AudioPanel } from "./AudioPanel";
+import { ExportPanel } from "./ExportPanel";
 
 interface ToolButton {
   icon: React.ReactNode;
@@ -99,9 +101,13 @@ export const Sidebar: React.FC = () => {
           {activeTool === "text" && <TextPanel />}
           {activeTool === "shapes" && <ShapesPanel />}
           {activeTool === "images" && <ImagesPanel />}
+          {activeTool === "audio" && <AudioPanel />}
+          {activeTool === "export" && <ExportPanel />}
           {activeTool !== "text" &&
             activeTool !== "shapes" &&
-            activeTool !== "images" && (
+            activeTool !== "images" &&
+            activeTool !== "audio" &&
+            activeTool !== "export" && (
               <div style={{ padding: 16 }}>
                 <h3
                   style={{
