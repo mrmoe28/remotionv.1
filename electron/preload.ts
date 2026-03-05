@@ -14,4 +14,9 @@ contextBridge.exposeInMainWorld("electronAPI", {
   openExternal: (url: string) => ipcRenderer.send("shell:openExternal", url),
   readFileAsDataUrl: (filePath: string) =>
     ipcRenderer.invoke("file:readAsDataUrl", filePath),
+  writeFile: (filePath: string, data: string) =>
+    ipcRenderer.invoke("file:writeFile", filePath, data),
+  readFile: (filePath: string) =>
+    ipcRenderer.invoke("file:readFile", filePath),
+  getAppDataPath: () => ipcRenderer.invoke("app:getAppDataPath"),
 });

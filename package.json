@@ -20,6 +20,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@remotion/bundler": "^4.0.433",
     "@remotion/cli": "^4.0.432",
     "@remotion/google-fonts": "^4.0.432",
     "@remotion/lottie": "^4.0.432",

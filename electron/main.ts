@@ -64,6 +64,34 @@ ipcMain.handle("dialog:saveFile", async (_, filters, defaultPath) => {
 
 ipcMain.on("shell:openExternal", (_, url) => shell.openExternal(url));
 
+// Render IPC
+ipcMain.handle("render:start", async (_, config) => {
+  try {
+    const { renderProject } = require("./renderer");
+    await renderProject(config, (progress: number) => {
+      mainWindow?.webContents.send("render:progress", progress);
+    });
+    return { success: true };
+  } catch (error: any) {
+    return { success: false, error: error.message };
+  }
+});
+
+// File read/write IPC
+ipcMain.handle("file:writeFile", async (_, filePath: string, data: string) => {
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(filePath, data, "utf-8");
+});
+
+ipcMain.handle("file:readFile", async (_, filePath: string) => {
+  return fs.readFileSync(filePath, "utf-8");
+});
+
+ipcMain.handle("app:getAppDataPath", async () => {
+  return app.getPath("appData");
+});
+
 // Read a file as a data URL (for image uploads from Electron dialog)
 ipcMain.handle("file:readAsDataUrl", async (_, filePath: string) => {
   const data = fs.readFileSync(filePath);

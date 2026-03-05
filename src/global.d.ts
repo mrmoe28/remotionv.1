@@ -8,6 +8,9 @@ interface ElectronAPI {
   onRenderProgress: (callback: (progress: number) => void) => void;
   openExternal: (url: string) => void;
   readFileAsDataUrl: (filePath: string) => Promise<string>;
+  writeFile: (filePath: string, data: string) => Promise<void>;
+  readFile: (filePath: string) => Promise<string>;
+  getAppDataPath: () => Promise<string>;
 }
 
 declare global {

@@ -7,6 +7,7 @@ import { PropertiesPanel } from "./components/Properties/PropertiesPanel";
 import { SceneStrip } from "./components/Canvas/SceneStrip";
 import { useEditorStore } from "./store/editorStore";
 import { useProjectStore } from "./store/projectStore";
+import { saveProject, loadProject, startAutoSave, stopAutoSave } from "./lib/projectIO";
 
 export const App: React.FC = () => {
   const activeTool = useEditorStore((s) => s.activeTool);
@@ -16,6 +17,12 @@ export const App: React.FC = () => {
   const sidebarWidth = activeTool ? 280 : 72;
   const propertiesWidth = 260;
 
+  // Start auto-save on mount
+  useEffect(() => {
+    startAutoSave();
+    return () => stopAutoSave();
+  }, []);
+
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -23,7 +30,16 @@ export const App: React.FC = () => {
       const tag = (e.target as HTMLElement).tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
 
-      if (e.ctrlKey && e.shiftKey && e.key === "Z") {
+      if (e.ctrlKey && e.shiftKey && e.key === "S") {
+        e.preventDefault();
+        saveProject(true);
+      } else if (e.ctrlKey && e.key === "s") {
+        e.preventDefault();
+        saveProject(false);
+      } else if (e.ctrlKey && e.key === "o") {
+        e.preventDefault();
+        loadProject();
+      } else if (e.ctrlKey && e.shiftKey && e.key === "Z") {
         e.preventDefault();
         redo();
       } else if (e.ctrlKey && e.key === "z") {
