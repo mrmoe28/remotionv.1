@@ -1,5 +1,6 @@
 import { app, BrowserWindow, ipcMain, dialog, shell } from "electron";
 import path from "path";
+import fs from "fs";
 
 let mainWindow: BrowserWindow | null = null;
 
@@ -62,3 +63,19 @@ ipcMain.handle("dialog:saveFile", async (_, filters, defaultPath) => {
 });
 
 ipcMain.on("shell:openExternal", (_, url) => shell.openExternal(url));
+
+// Read a file as a data URL (for image uploads from Electron dialog)
+ipcMain.handle("file:readAsDataUrl", async (_, filePath: string) => {
+  const data = fs.readFileSync(filePath);
+  const ext = path.extname(filePath).slice(1).toLowerCase();
+  const mimeMap: Record<string, string> = {
+    png: "image/png",
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    svg: "image/svg+xml",
+    webp: "image/webp",
+    gif: "image/gif",
+  };
+  const mime = mimeMap[ext] || "image/png";
+  return `data:${mime};base64,${data.toString("base64")}`;
+});

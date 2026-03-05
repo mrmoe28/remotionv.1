@@ -4,7 +4,9 @@ import {
   Textbox,
   Rect,
   Circle,
+  Ellipse,
   Triangle,
+  Line,
   FabricImage,
   Polygon,
 } from "fabric";
@@ -102,8 +104,27 @@ export function addShapeToCanvas(
     case "circle":
       shape = new Circle({ ...baseProps, radius: 80 });
       break;
+    case "ellipse":
+      shape = new Ellipse({ ...baseProps, rx: 100, ry: 60 });
+      break;
     case "triangle":
       shape = new Triangle({ ...baseProps, width: 160, height: 160 });
+      break;
+    case "line":
+      shape = new Line([0, 0, 200, 0], {
+        ...baseProps,
+        fill: "",
+        stroke: fill || "#f59e0b",
+        strokeWidth: 4,
+      });
+      break;
+    case "arrow":
+      shape = new Line([0, 0, 200, 0], {
+        ...baseProps,
+        fill: "",
+        stroke: fill || "#f59e0b",
+        strokeWidth: 4,
+      });
       break;
     case "star": {
       const points = createStarPoints(5, 80, 40);

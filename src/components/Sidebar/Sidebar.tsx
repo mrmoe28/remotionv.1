@@ -2,6 +2,9 @@ import React from "react";
 import { Type, Shapes, Image as ImageIcon, Volume2, Upload, Download } from "lucide-react";
 import { useEditorStore } from "../../store/editorStore";
 import { SidebarTool } from "../../types";
+import { TextPanel } from "./TextPanel";
+import { ShapesPanel } from "./ShapesPanel";
+import { ImagesPanel } from "./ImagesPanel";
 
 interface ToolButton {
   icon: React.ReactNode;
@@ -89,24 +92,33 @@ export const Sidebar: React.FC = () => {
         <div
           style={{
             flex: 1,
-            padding: 16,
             overflowY: "auto",
+            overflowX: "hidden",
           }}
         >
-          <h3
-            style={{
-              fontSize: 14,
-              fontWeight: 600,
-              marginBottom: 12,
-              color: "var(--text-primary)",
-              textTransform: "capitalize",
-            }}
-          >
-            {activeTool}
-          </h3>
-          <p style={{ fontSize: 12, color: "var(--text-secondary)" }}>
-            {activeTool} panel content coming soon.
-          </p>
+          {activeTool === "text" && <TextPanel />}
+          {activeTool === "shapes" && <ShapesPanel />}
+          {activeTool === "images" && <ImagesPanel />}
+          {activeTool !== "text" &&
+            activeTool !== "shapes" &&
+            activeTool !== "images" && (
+              <div style={{ padding: 16 }}>
+                <h3
+                  style={{
+                    fontSize: 14,
+                    fontWeight: 600,
+                    marginBottom: 12,
+                    color: "var(--text-primary)",
+                    textTransform: "capitalize",
+                  }}
+                >
+                  {activeTool}
+                </h3>
+                <p style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+                  {activeTool} panel content coming soon.
+                </p>
+              </div>
+            )}
         </div>
       )}
     </div>

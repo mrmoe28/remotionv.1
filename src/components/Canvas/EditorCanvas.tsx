@@ -3,6 +3,7 @@ import { Canvas as FabricCanvas } from "fabric";
 import { useProjectStore } from "../../store/projectStore";
 import { useEditorStore } from "../../store/editorStore";
 import { syncStoreToCanvas, syncCanvasToStore } from "../../lib/fabricBridge";
+import { setFabricCanvas } from "../../lib/canvasContext";
 import { CanvasControls } from "./CanvasControls";
 
 export const EditorCanvas: React.FC = () => {
@@ -54,6 +55,7 @@ export const EditorCanvas: React.FC = () => {
     });
 
     fabricRef.current = canvas;
+    setFabricCanvas(canvas);
 
     // Load initial scene
     syncStoreToCanvas(canvas, scene);
@@ -61,6 +63,7 @@ export const EditorCanvas: React.FC = () => {
     return () => {
       canvas.dispose();
       fabricRef.current = null;
+      setFabricCanvas(null);
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
