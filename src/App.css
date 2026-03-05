@@ -1,0 +1,29 @@
+:root {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-tertiary: #0f3460;
+  --bg-surface: #1e2a4a;
+  --text-primary: #e0e0e0;
+  --text-secondary: #94a3b8;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --border: #2a2a4a;
+  --danger: #ef4444;
+  --success: #22c55e;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-areas:
+    "topbar topbar topbar"
+    "sidebar canvas properties"
+    "sidebar scenestrip scenestrip";
+  grid-template-rows: 48px 1fr 80px;
+  grid-template-columns: auto 1fr auto;
+  height: 100vh;
+  width: 100vw;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
