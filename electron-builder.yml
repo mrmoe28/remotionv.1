@@ -13,7 +13,7 @@ win:
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
-  createDesktopIcon: true
+  createDesktopShortcut: true
   createStartMenuShortcut: true
   shortcutName: RemotionV
 fileAssociations:
