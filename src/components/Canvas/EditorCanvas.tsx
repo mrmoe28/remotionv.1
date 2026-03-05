@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useCallback } from "react";
-import { Canvas as FabricCanvas } from "fabric";
+import { Canvas as FabricCanvas, FabricObject, controlsUtils } from "fabric";
 import { useProjectStore } from "../../store/projectStore";
 import { useEditorStore } from "../../store/editorStore";
 import { syncStoreToCanvas, syncCanvasToStore } from "../../lib/fabricBridge";
@@ -22,6 +22,51 @@ export const EditorCanvas: React.FC = () => {
   useEffect(() => {
     if (!canvasRef.current || fabricRef.current) return;
 
+    // --- Customize Fabric.js controls globally for better resize UX ---
+    // Larger, more visible corner handles
+    FabricObject.prototype.set({
+      transparentCorners: false,
+      cornerColor: "#3b82f6",
+      cornerStrokeColor: "#ffffff",
+      cornerSize: 12,
+      cornerStyle: "circle",
+      borderColor: "#3b82f6",
+      borderScaleFactor: 2,
+      padding: 6,
+      borderDashArray: [4, 4],
+      rotatingPointOffset: 30,
+    });
+
+    // Custom rotation cursor offset for better visibility
+    if (FabricObject.prototype.controls?.mtr) {
+      FabricObject.prototype.controls.mtr.offsetY = -30;
+      FabricObject.prototype.controls.mtr.cursorStyle = "crosshair";
+      // Render rotation handle as a distinct circle with a line
+      FabricObject.prototype.controls.mtr.render = function (ctx, left, top, _styleOverride, fabricObject) {
+        const size = 10;
+        ctx.save();
+        ctx.fillStyle = "#f59e0b";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(left, top, size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Draw connecting line from object to rotation handle
+        ctx.save();
+        ctx.strokeStyle = "#3b82f6";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(left, top + size);
+        ctx.lineTo(left, top + 30);
+        ctx.stroke();
+        ctx.restore();
+      };
+    }
+
     const scene = getActiveScene();
     const canvas = new FabricCanvas(canvasRef.current, {
       width: project.width,
@@ -32,9 +77,9 @@ export const EditorCanvas: React.FC = () => {
     });
 
     // Selection styling
-    canvas.selectionColor = "rgba(59, 130, 246, 0.1)";
+    canvas.selectionColor = "rgba(59, 130, 246, 0.15)";
     canvas.selectionBorderColor = "#3b82f6";
-    canvas.selectionLineWidth = 1;
+    canvas.selectionLineWidth = 2;
 
     // Events
     canvas.on("selection:created", (e) => {

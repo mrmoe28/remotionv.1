@@ -2,6 +2,7 @@ import React from "react";
 import { Undo2, Redo2, Grid3x3, Trash2, ZoomIn, ZoomOut } from "lucide-react";
 import { useEditorStore } from "../../store/editorStore";
 import { useProjectStore } from "../../store/projectStore";
+import { deleteSelectedObjects } from "../../lib/canvasContext";
 
 export const CanvasControls: React.FC = () => {
   const zoom = useEditorStore((s) => s.zoom);
@@ -102,7 +103,8 @@ export const CanvasControls: React.FC = () => {
       </button>
       <button
         style={buttonStyle}
-        title="Delete Selected"
+        title="Delete Selected (Del)"
+        onClick={deleteSelectedObjects}
         onMouseEnter={(e) => (e.currentTarget.style.background = "var(--bg-surface)")}
         onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
       >

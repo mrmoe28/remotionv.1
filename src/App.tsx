@@ -10,6 +10,7 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import { useEditorStore } from "./store/editorStore";
 import { useProjectStore } from "./store/projectStore";
 import { saveProject, loadProject, startAutoSave, stopAutoSave } from "./lib/projectIO";
+import { deleteSelectedObjects } from "./lib/canvasContext";
 
 export const App: React.FC = () => {
   const activeTool = useEditorStore((s) => s.activeTool);
@@ -48,9 +49,8 @@ export const App: React.FC = () => {
         e.preventDefault();
         undo();
       } else if (e.key === "Delete" || e.key === "Backspace") {
-        // Delete selected element - Fabric handles its own deletion,
-        // but we also clear selection state
-        // The actual canvas deletion is handled in EditorCanvas via Fabric events
+        e.preventDefault();
+        deleteSelectedObjects();
       }
     };
 
